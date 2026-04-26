@@ -182,6 +182,7 @@ def agent_loop(messages: list):
         results = []
         for block in response.content:
             if block.type == "tool_use":
+                print(f"执行工具调用: \n {block.id}\n {block.name} \n {block.input}\n")
                 handler = TOOL_HANDLERS.get(block.name)
                 output = handler(**block.input) if handler else f"Unknown tool: {block.name}"
                 print(f"> {block.name}:")
@@ -203,6 +204,7 @@ if __name__ == "__main__":
         agent_loop(history)
         response_content = history[-1]["content"]
         if isinstance(response_content, list):
+            print("模型回复: \n")
             for block in response_content:
                 if hasattr(block, "text"):
                     print(block.text)

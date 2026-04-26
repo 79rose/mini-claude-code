@@ -12,6 +12,8 @@ import os
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Optional
+
 
 from anthropic import Anthropic
 from dotenv import load_dotenv
@@ -83,7 +85,7 @@ class TodoManager:
     def note_round_without_update(self) -> None:
         self.state.rounds_since_update += 1
 
-    def reminder(self) -> str | None:
+    def reminder(self) -> Optional[str]:
         if not self.state.items:
             return None
         if self.state.rounds_since_update < PLAN_REMINDER_INTERVAL:

@@ -18,6 +18,7 @@ so later chapters can grow from the same structure.
 import os
 import subprocess
 from dataclasses import dataclass
+from typing import Optional
 
 try:
     import readline
@@ -62,7 +63,7 @@ class LoopState:
     # The minimal loop state: history, loop count, and why we continue.
     messages: list
     turn_count: int = 1
-    transition_reason: str | None = None
+    transition_reason: Optional[str] = None
 
 
 def run_bash(command: str) -> str:
@@ -103,6 +104,7 @@ def execute_tool_calls(response_content) -> list[dict]:
     for block in response_content:
         if block.type != "tool_use":
             continue
+        print(f"执行工具调用: {block.id}\n {block.name} \n {block.input}")
         command = block.input["command"]
         print(f"\033[33m$ {command}\033[0m")
         output = run_bash(command)
@@ -161,5 +163,5 @@ if __name__ == "__main__":
 
         final_text = extract_text(history[-1]["content"])
         if final_text:
-            print(final_text)
+            print(f"模型最终回复:\n{final_text}")
         print()
